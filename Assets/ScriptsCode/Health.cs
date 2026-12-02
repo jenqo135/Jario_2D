@@ -37,11 +37,16 @@ public class Health : MonoBehaviour
             hp = 0;
             isDead = true;
             Die();
+            if (JuiceManager.Instance != null)
+            JuiceManager.Instance.PlayDeathJuice(transform.position);
         }
         else
         {
             if (AudioManager.Instance != null) AudioManager.Instance.PlayHit();
             StartCoroutine(Invincibility());
+            GetComponent<HitFlash>()?.Flash();
+            if (JuiceManager.Instance != null)
+                JuiceManager.Instance.PlayHitJuice(transform.position, true);
         }
     }
 

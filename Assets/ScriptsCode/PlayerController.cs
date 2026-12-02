@@ -30,6 +30,8 @@ public class PlayerController : MonoBehaviour
         if (grounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, stats.jumpForce);
+            if (JuiceManager.Instance != null)
+                JuiceManager.Instance.PlayLandJuice(transform.position + Vector3.down * 0.5f);
             
             grounded = false;
             if (anim != null)

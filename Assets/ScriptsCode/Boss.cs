@@ -84,11 +84,18 @@ public class BossController : MonoBehaviour
     {
         currentHp -= damage;
 
+        GetComponent<HitFlash>()?.Flash();
+        if (JuiceManager.Instance != null)
+            JuiceManager.Instance.PlayHitJuice(transform.position, true);
+
         if (bossHpSlider != null)
             bossHpSlider.value = currentHp;
 
         if (currentHp <= 0)
         {
+            if (JuiceManager.Instance != null)
+                JuiceManager.Instance.PlayDeathJuice(transform.position);
+
             if (bossHpSlider != null) bossHpSlider.gameObject.SetActive(false);
             if (winTrigger != null) winTrigger.SetActive(true);
             Destroy(gameObject);

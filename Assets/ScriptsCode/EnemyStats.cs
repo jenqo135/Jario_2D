@@ -8,6 +8,7 @@ public class EnemyStats : ScriptableObject
     public float patrolDistance = 3f;
 
     [Header("Combat & Vision")]
+    public int maxHp = 2;
     public int damage = 1;
     public float sightDistance = 7f;
     public float windUpTime = 0.6f;

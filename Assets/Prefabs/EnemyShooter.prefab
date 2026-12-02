@@ -44,6 +44,8 @@ GameObject:
   - component: {fileID: 3776270507319646863}
   - component: {fileID: 8623859852967326971}
   - component: {fileID: 3193867728256668897}
+  - component: {fileID: 5729941804679356719}
+  - component: {fileID: 4219781656009286848}
   m_Layer: 0
   m_Name: EnemyShooter
   m_TagString: Hazard
@@ -93,7 +95,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 54d3df75884e8fe4bb73af3b83e24b5a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -219,3 +221,30 @@ MonoBehaviour:
     m_Bits: 8
   bulletPrefab: {fileID: 124093013418766449, guid: 017e8b48dce3a9b4da32c050a41ea7b7, type: 3}
   firePoint: {fileID: 8880679102516163725}
+--- !u!114 &5729941804679356719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8546043876084541240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e3688dbed891c747ba8d59710a6ed8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  stats: {fileID: 11400000, guid: 4609146950fdc9943aa83fc7cf50891b, type: 2}
+--- !u!114 &4219781656009286848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8546043876084541240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9b8a1d707fd6504ca4db7d611789eca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 0.85}
+  flashDuration: 0.1

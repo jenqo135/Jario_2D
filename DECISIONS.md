@@ -14,3 +14,12 @@ Initial volume control used linear scaling, making 50% slider values nearly inau
 Replaced `AudioSource.PlayClipAtPoint` in `Coin.cs` with `AudioManager.PlayPickup()` so every sound routes through the `SFX` AudioMixer group.
 Repeated jump and hit SFX sounded monotonous. Added randomized pitch (`0.92–1.08`) and multi-clip array support in AudioManager.
 Configured `DontDestroyOnLoad` and active track comparison in `AudioManager` so level music crossfades from menu music 1s and continues seamlessly across level transitions without restarting.
+
+assignment 13
+Created JuiceManager to centralize screen shake, hit stop (0.05s), and 5+ particle events with a global toggle for Before/After comparison.
+
+Built HitFlashShader in URP Shader Graph and used MaterialPropertyBlock in HitFlash.cs instead of cloning materials on every hit to keep SRP Batcher intact.
+
+Added URP Global Volume (Bloom threshold 1.2, intensity 0.5; subtle Vignette 0.25) so effects enhance mood without hiding enemies or touch controls.
+
+Added Time.timeScale restoration in JuiceManager.OnDisable and pause check in HitStopRoutine so the game never freezes after pause or scene reload.

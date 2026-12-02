@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 9055011963490708896}
   - component: {fileID: 5861593586601122606}
   - component: {fileID: 2909589028888050895}
+  - component: {fileID: 1756049472669959475}
+  - component: {fileID: -699709014176650008}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -61,7 +63,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 54d3df75884e8fe4bb73af3b83e24b5a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -177,3 +179,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatrolEnemy
   currentState: 0
   stats: {fileID: 11400000, guid: 2a57a45b8601242488f346864659cc1f, type: 2}
+--- !u!114 &1756049472669959475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4867539299784236282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e3688dbed891c747ba8d59710a6ed8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  stats: {fileID: 11400000, guid: 2a57a45b8601242488f346864659cc1f, type: 2}
+--- !u!114 &-699709014176650008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4867539299784236282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9b8a1d707fd6504ca4db7d611789eca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 0.85}
+  flashDuration: 0.1

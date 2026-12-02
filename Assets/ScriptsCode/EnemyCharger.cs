@@ -58,6 +58,8 @@ public class EnemyCharger : MonoBehaviour
         currentState = State.Charging;
         LockPosition(false);
         rb.linearVelocity = chargeDir * stats.chargeSpeed;
+        if (JuiceManager.Instance != null)
+            JuiceManager.Instance.ShakeCamera(0.1f, 0.12f);
         Invoke(nameof(StopCharge), 0.7f);
     }
 

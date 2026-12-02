@@ -4,5 +4,7 @@ public class Heart : Hazard
     {
         if (balance != null)
             player.Heal(balance.heartHealAmount);
+        if (JuiceManager.Instance != null)
+            JuiceManager.Instance.PlayPickupJuice(transform.position);
     }
 }

@@ -18,26 +18,31 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-
         if (other.CompareTag("Player")) return;
 
-        BossController boss = other.GetComponent<BossController>();
-        if (boss != null)
+        // 1. Попадание в обычного врага (Enemy, EnemyCharger, EnemyShooter)
+        EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+        if (enemyHealth != null)
         {
-            boss.TakeDamage(stats.bulletDamage);
+            enemyHealth.TakeDamage(1);
             Destroy(gameObject);
             return;
         }
 
-        if (other.GetComponent<Hazard>() != null || 
-            other.GetComponent<Enemy>() != null || 
-            other.CompareTag("Hazard"))
+        // 2. Попадание в Босса
+        BossController boss = other.GetComponent<BossController>();
+        if (boss != null)
         {
-            Destroy(other.gameObject);
+            boss.TakeDamage(1);
             Destroy(gameObject);
+            return;
         }
-        else if (other.CompareTag("Ground"))
+
+        // 3. Попадание в стену или землю (если это не триггер-монета)
+        if (!other.isTrigger)
         {
+            if (JuiceManager.Instance != null)
+                JuiceManager.Instance.PlayHitJuice(transform.position, false);
             Destroy(gameObject);
         }
     }

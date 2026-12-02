@@ -13,6 +13,13 @@ public class GoalTrigger : MonoBehaviour
         if (other.CompareTag("Player") && !isLoading)
         {
             isLoading = true;
+
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayWin();
+
+            if (JuiceManager.Instance != null)
+                JuiceManager.Instance.PlayWinJuice(transform.position);
+
             Invoke(nameof(CompleteLevel), delayBeforeLoad);
         }
     }
@@ -22,7 +29,6 @@ public class GoalTrigger : MonoBehaviour
         LevelSpawner spawner = FindFirstObjectByType<LevelSpawner>();
         if (spawner == null) return;
 
-        // Сохраняем прогресс (разблокируем следующий уровень в save.json)
         if (SaveManager.Instance != null)
         {
             SaveManager.Instance.UnlockNextLevel(spawner.GetCurrentLevelNumber());
@@ -39,6 +45,5 @@ public class GoalTrigger : MonoBehaviour
             LevelSpawner.SelectedLevel = null;
             SceneManager.LoadScene("Menu");
         }
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayWin();
     }
 }

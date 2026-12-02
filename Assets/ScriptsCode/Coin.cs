@@ -25,7 +25,8 @@ public class Coin : MonoBehaviour
             {
                 if (AudioManager.Instance != null) AudioManager.Instance.PlayPickup();
             }
-
+            if (JuiceManager.Instance != null)
+                JuiceManager.Instance.PlayPickupJuice(transform.position);
             Destroy(gameObject);
         }
     }
