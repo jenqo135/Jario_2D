@@ -466,11 +466,8 @@
           },
           {
             "name": "Renderer",
-            "scenes": [
-              "Assets/Scenes/2D 1st.unity",
-              "Assets/Scenes/MainMenu.unity"
-            ],
-            "dependencyType": 0,
+            "scenes": [],
+            "dependencyType": 1,
             "icon": null
           },
           {
@@ -685,6 +682,12 @@
             "scenes": [],
             "dependencyType": 2,
             "icon": "package/com.unity.modules.jsonserialize"
+          },
+          {
+            "name": "Required by ParticleSystem Module",
+            "scenes": [],
+            "dependencyType": 2,
+            "icon": "package/com.unity.modules.particlesystem"
           },
           {
             "name": "Required by Physics Module",
@@ -1080,6 +1083,12 @@
             "icon": "package/com.unity.modules.managedkernel"
           },
           {
+            "name": "Required by ParticleSystem Module",
+            "scenes": [],
+            "dependencyType": 2,
+            "icon": "package/com.unity.modules.particlesystem"
+          },
+          {
             "name": "Required by U2DRuntime Module",
             "scenes": [],
             "dependencyType": 2,
@@ -1096,6 +1105,27 @@
             "scenes": [],
             "dependencyType": 2,
             "icon": "package/com.unity.modules.vfx"
+          }
+        ]
+      },
+      {
+        "name": "ParticleSystem",
+        "dependencies": [
+          {
+            "name": "ParticleSystem",
+            "scenes": [
+              "Assets/Scenes/2D 1st.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
+            "name": "ParticleSystemRenderer",
+            "scenes": [
+              "Assets/Scenes/2D 1st.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
           }
         ]
       },
@@ -1370,6 +1400,12 @@
             "scenes": [],
             "dependencyType": 2,
             "icon": "package/com.unity.modules.mathematics"
+          },
+          {
+            "name": "Required by ParticleSystem Module",
+            "scenes": [],
+            "dependencyType": 2,
+            "icon": "package/com.unity.modules.particlesystem"
           },
           {
             "name": "Required by Physics Module",

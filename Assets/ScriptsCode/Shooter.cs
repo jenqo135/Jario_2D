@@ -24,8 +24,10 @@ public class Shooter : MonoBehaviour
         nextShot = Time.time + stats.shootCooldown;
 
         Quaternion rotation = (sr != null && sr.flipX) ? Quaternion.Euler(0, 180, 0) : Quaternion.identity;
-        Instantiate(bulletPrefab, transform.position, rotation);
-
+        if (ObjectPool.Instance != null)
+            ObjectPool.Instance.GetBullet(transform.position, rotation);
+        else
+            Instantiate(bulletPrefab, transform.position, rotation);
         if (audioSource != null && shootClip != null)
         {
             audioSource.PlayOneShot(shootClip);
