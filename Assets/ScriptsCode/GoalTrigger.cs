@@ -37,13 +37,19 @@ public class GoalTrigger : MonoBehaviour
         LevelData nextLevel = spawner.GetNextLevel();
         if (nextLevel != null)
         {
-            LevelSpawner.SelectedLevel = nextLevel;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
-        else
-        {
-            LevelSpawner.SelectedLevel = null;
-            SceneManager.LoadScene("Menu");
+            if (AdManager.Instance != null)
+            {
+                AdManager.Instance.TryShowInterstitial(() =>
+                {
+                    LevelSpawner.SelectedLevel = nextLevel;
+                    SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                });
+            }
+            else
+            {
+                LevelSpawner.SelectedLevel = nextLevel;
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
         }
     }
 }
