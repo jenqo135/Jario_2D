@@ -41,4 +41,9 @@ public class MenuButtons : MonoBehaviour
     {
         panel.SetActive(false);
     }
+    public void SwitchLanguage()
+    {
+        if (LocalizationManager.Instance != null)
+            LocalizationManager.Instance.CycleLanguage();
+    }
 }

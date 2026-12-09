@@ -28,6 +28,7 @@ public class Shooter : MonoBehaviour
             ObjectPool.Instance.GetBullet(transform.position, rotation);
         else
             Instantiate(bulletPrefab, transform.position, rotation);
+
         if (audioSource != null && shootClip != null)
         {
             audioSource.PlayOneShot(shootClip);
